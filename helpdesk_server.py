@@ -13,6 +13,7 @@ from mcp.types import ToolAnnotations
 from ai_project_skeleton.policy_rag import retrieve
 
 load_dotenv()
+KB_CACHE = {}
 
 # Mock ticket database
 tickets = {
