@@ -8,17 +8,22 @@ class RateLimitError(Exception):
     code = 429
 
 
-responses = [
-    RateLimitError("Rate limit exceeded"),
-    RateLimitError("Rate limit exceeded"),
-    SimpleNamespace(text="OK - Request successful")
-]
+def test_retry_after_rate_limit():
 
-with patch.object(
-    client.models,
-    "generate_content",
-    side_effect=responses
-):
-    result = generate_with_retry("Test prompt")
+    responses = [
+        RateLimitError("Rate limit exceeded"),
+        RateLimitError("Rate limit exceeded"),
+        SimpleNamespace(text="OK - Request successful")
+    ]
 
-print("\nFinal result:", result)
+    with patch.object(
+        client.models,
+        "generate_content",
+        side_effect=responses
+    ) as mock_generate:
+
+        with patch("ai_project_skeleton.policy_rag.time.sleep"):
+            result = generate_with_retry("Test prompt")
+
+    assert result == "OK - Request successful"
+    assert mock_generate.call_count == 3
