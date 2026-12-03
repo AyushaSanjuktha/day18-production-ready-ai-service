@@ -1,5 +1,7 @@
 from unittest.mock import patch
 
+import pytest
+
 from ai_project_skeleton.policy_rag import client, generate_with_retry
 
 
@@ -9,8 +11,8 @@ class ClientError(Exception):
         super().__init__(f"Client error: {code}")
 
 
-for status in [400, 401]:
-    print(f"\nTesting error {status}")
+@pytest.mark.parametrize("status", [400, 401])
+def test_no_retry_for_client_errors(status):
 
     with patch.object(
         client.models,
@@ -18,9 +20,7 @@ for status in [400, 401]:
         side_effect=ClientError(status)
     ) as mock_call:
 
-        try:
+        with pytest.raises(ClientError):
             generate_with_retry("Test prompt")
-        except ClientError as e:
-            print("Error raised:", e)
 
-        print("Number of attempts:", mock_call.call_count)
+    assert mock_call.call_count == 1
