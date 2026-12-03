@@ -1,0 +1,7 @@
+{
+    "r1": {
+        "prompt": "helpdesk_system_prompt_v1.txt",
+        "model": "gemini-3.5-flash-lite",
+        "fallback_model": "gemini-3.8-flash"
+    }
+}
