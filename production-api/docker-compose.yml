@@ -1,0 +1,25 @@
+services:
+  rag-api:
+    build:
+      context: .
+      dockerfile: day18/Dockerfile
+
+    container_name: day18-rag-api
+
+    ports:
+      - "8002:8000"
+
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      API_ACCESS_KEY: ${API_ACCESS_KEY}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-20}
+
+    volumes:
+      - chroma_data:/app/.chroma
+      - cache_data:/app/.cache
+
+    restart: unless-stopped
+
+volumes:
+  chroma_data:
+  cache_data:
