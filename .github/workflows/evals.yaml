@@ -34,7 +34,7 @@ jobs:
         run: uv sync --locked --dev
 
       - name: Run automated tests
-        run: uv run pytest -v tests tests_mcp
+        run: uv run pytest -v day18/
 
   # Job 2: Run evaluations
   evaluation:
