@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import helpdesk_agent
 
 
-def test_graceful_degradation():
+def test_graceful_degradation(capsys):
 
     with patch.object(helpdesk_agent, "filter_input", return_value=True):
         with patch.object(
@@ -21,9 +21,9 @@ def test_graceful_degradation():
                 return_value="Relevant local policy notes."
             ):
                 with patch.object(helpdesk_agent, "log_event"):
-                    result = helpdesk_agent.run_agent(
-                        "password security access"
-                    )
+                    helpdesk_agent.run_agent("password security access")
 
-    assert "temporarily unavailable" in result.lower()
-    assert "Relevant local policy notes." in result
+    output = capsys.readouterr().out
+
+    assert "temporarily unavailable" in output.lower()
+    assert "Relevant local policy notes." in output
